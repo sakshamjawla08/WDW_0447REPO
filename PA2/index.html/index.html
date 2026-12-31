@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile Card</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Main Heading -->
+        <h2 class="heading">Student Profile Card</h2>
+
+        <!-- Student ID Card -->
+        <div class="id-card">
+
+            <!-- Student Photo Upload -->
+            <div class="photo-section">
+
+                <img id="studentPhoto" src="" alt="Student Photo">
+
+                <label for="photoUpload" class="upload-btn">
+                    <i class="fa-solid fa-camera"></i>
+                    Choose Photo
+                </label>
+
+                <input type="file" id="photoUpload" accept="image/*">
+
+            </div>
+
+            <!-- Student Name -->
+            <h3>Saksham jawla</h3>
+
+            <!-- Student Details -->
+            <div class="details">
+
+                <p>
+                    <i class="fa-solid fa-id-card"></i>
+                    <b>Roll No:</b> 12345
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <b>Branch:</b> Computer Science
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    <b>Email:</b> saksham@gmail.com
+                </p>
+
+            </div>
+
+            <!-- Dotted Line -->
+            <hr class="dotted-line">
+
+            <!-- About Me Section -->
+            <div class="about">
+                <h3>About Me</h3>
+            </div>
+
+            <!-- Description -->
+            <p class="description">
+                Passionate about coding learning new technologies.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Photo Upload -->
+    <script>
+
+        const photoUpload = document.getElementById("photoUpload");
+
+        const studentPhoto = document.getElementById("studentPhoto");
+
+        const uploadBtn = document.querySelector(".upload-btn");
+
+        photoUpload.addEventListener("change", function() {
+
+            const file = this.files[0];
+
+            if (file && file.type.startsWith("image/")) {
+
+                studentPhoto.src = URL.createObjectURL(file);
+
+                studentPhoto.style.display = "block";
+
+                uploadBtn.style.display = "none";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
